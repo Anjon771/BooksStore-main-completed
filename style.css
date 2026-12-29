@@ -59,3 +59,30 @@ form label{display:block;font-weight:700;margin:18px 0 6px}form label:first-chil
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0}.total strong{font-size:2rem}#msg{margin-top:14px;font-weight:600;min-height:3em}
 footer{background:#e2323c;color:#fff;padding:48px 0}.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}.foot h2{font-size:1.9rem}
 @media(max-width:760px){.hero .wrap,.read,.two{grid-template-columns:1fr}.hero img{width:64%}.read>img{height:300px}.two img{height:240px}th,td{padding:14px 8px 14px 0}tbody th{font-size:1.15rem}td .btn{padding:10px 14px}tr>:nth-child(2){display:none}}
+
+/* Movement */
+:root{--ease:cubic-bezier(.2,.9,.2,1)}
+.btn{transition:transform .25s var(--ease),background .2s}.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.95)}
+.fly{position:fixed;z-index:20;pointer-events:none;object-fit:contain;margin:0}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@keyframes bump{40%{transform:scale(1.18)}}.bump{animation:bump .4s}
+@keyframes up{from{transform:translateY(110%)}}@keyframes fade{from{opacity:0}}
+.hero h1 span{display:block;overflow:hidden;padding:.06em .1em .14em 0;margin:-.06em 0 -.14em}.hero h1 i{display:block;font-style:normal}
+@media(prefers-reduced-motion:no-preference){
+.js .rise{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .9s var(--ease);transition-delay:calc(var(--n,0)*80ms)}.js .rise.in{opacity:1;transform:none}
+.js .hero h1 i{animation:up .9s var(--ease) both}.js .hero h1 span:nth-child(2) i{animation-delay:.12s}.js .hero h1 span:nth-child(3) i{animation-delay:.24s}
+}
+.hero{position:relative;background:#fff;color:var(--ink)}.hero::before{content:"";position:absolute;background:#e2323c;inset:0 0 0 58%}
+.hero .wrap{position:relative}.hero .btn{background:#e2323c}.hero :focus-visible{outline-color:#1d1a4a}
+.hero h1{font-size:clamp(3.2rem,8.6vw,7.2rem);line-height:1}
+.hero .bk{perspective:1100px}.hero .bk img,.hero .bk img:hover{transform:rotateY(calc(var(--mx,0)*34deg)) rotateX(calc(var(--my,0)*-24deg));transition:transform .2s}
+.text{perspective:1400px}#page{transform-origin:0 50%}
+.trip{height:380vh;background:#fff}.trip .stage{display:flex;align-items:center}
+.tw{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(20px,5vw,72px);align-items:center}.trip svg{width:100%;max-height:78vh;overflow:visible}
+.trip path{fill:none;stroke-width:7;stroke-linecap:round}.ghost{stroke:#1d1a4a40;stroke-dasharray:2 16}#route{stroke:#e2323c;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+#stops circle{fill:#fff;stroke:#1d1a4a;stroke-width:5;transition:fill .3s}#stops .on{fill:#1d1a4a}#me{fill:#e2323c;stroke:#fff;stroke-width:4}
+.day strong{font:400 clamp(3.4rem,9vw,7rem)/1 Head,serif;color:#e2323c}#where{font-size:1.35rem;min-height:4.8em;max-width:28ch;margin-top:12px}
+@keyframes wipe{from{transform:scaleY(0)}}@keyframes drop{from{transform:translateY(-90vh) rotate(-50deg)}}
+@media(prefers-reduced-motion:no-preference){.js .hero::before{animation:wipe .9s var(--ease) both;transform-origin:50% 100%}.js .hero .bk{animation:drop 1.1s .3s var(--ease) both}.js .hero p,.js .hero .row{animation:fade .8s .7s backwards}}
+@media(prefers-reduced-motion:reduce){.trip{height:auto}.trip .stage{position:relative}}
+@media(max-width:760px){.hero::before{inset:56% 0 0}.tw{grid-template-columns:1fr;gap:4px}.trip svg{max-height:46vh}#where{font-size:1.1rem;min-height:3.4em}}

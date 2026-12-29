@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exciting Adventure | A book</title>
@@ -13,20 +14,24 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="#main">BooksStore</a>
-  <nav aria-label="Main"><a href="#read">Read a page</a><a href="#editions">Editions</a><a href="#order">Order</a></nav>
+  <nav aria-label="Main"><a href="#read">Read a page</a><a href="#trip">The trip</a><a href="#editions">Editions</a><a href="#order">Order</a></nav>
   <a class="btn" href="#order">Order</a>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap">
-  <div><h1>Exciting Adventure</h1><p>One wrong bus, one waterfall that isn't on the map, and eleven days to get home.</p>
+  <div><h1><span><i>Exciting</i></span> <span><i>Adventure</i></span></h1><p>One wrong bus, one waterfall that isn't on the map, and eleven days to get home.</p>
   <div class="row"><a class="btn" href="#order">Order from $5.99</a><a href="#read">Read a page first</a></div></div>
-  <img src="img/book.webp" alt="The book, with a navy cover and red flowers" width="577" height="727">
+  <div class="bk"><img src="img/book.webp" alt="The book, with a navy cover and red flowers" width="577" height="727"></div>
 </div></section>
 <section class="read" id="read">
   <img src="img/falls.webp" alt="Muddy boots hanging over a river below a waterfall" width="900" height="1350" loading="lazy">
   <div class="text"><h2 id="ch"></h2><div id="page" aria-live="polite"></div>
     <div class="turn"><button id="prev" type="button">Previous page</button><span id="no"></span><button id="next" type="button">Next page</button></div></div>
 </section>
+<section class="trip" id="trip" data-pin><div class="stage"><div class="wrap tw">
+  <div><h2>Eleven days</h2><p class="day"><strong id="day">Day 1</strong></p><p id="where"></p></div>
+  <svg viewBox="0 0 600 520" aria-hidden="true"><path class="ghost" d="M40 470C150 480 170 380 110 320S120 190 240 230 330 400 430 350 470 200 380 150 440 30 560 60"/><path id="route" pathLength="1" d="M40 470C150 480 170 380 110 320S120 190 240 230 330 400 430 350 470 200 380 150 440 30 560 60"/><g id="stops"></g><circle id="me" r="13"/></svg>
+</div></div></section>
 <section class="ed" id="editions"><div class="wrap"><h2>Three ways to read it</h2>
   <table><thead><tr><th scope="col">Edition</th><th scope="col">Best for</th><th scope="col">Price</th><td></td></tr></thead><tbody id="rows"></tbody></table></div></section>
 <section class="order" id="order"><div class="wrap two">
@@ -44,5 +49,6 @@
   <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
 </div></footer>
 <script src="script.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
